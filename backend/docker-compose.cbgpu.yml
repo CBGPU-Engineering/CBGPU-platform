@@ -1,5 +1,11 @@
 name: cbgpu-supabase
 services:
+  db:
+    networks:
+      default:
+        # Host services connect by IP; high address stays clear of dynamic allocation.
+        ipv4_address: 172.18.0.250
+
   api-gw:
     ports: !override
       - "127.0.0.1:54321:8000"
